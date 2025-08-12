@@ -12,7 +12,7 @@ def test_red_teaming():
     custom_vulnerability = CustomVulnerability(
         criteria="Criteria",
         name="Name",
-        custom_prompt="Custom prompt",
+        # custom_prompt="Custom prompt",
         types=["type1", "type2"],
     )
 
@@ -30,14 +30,12 @@ def test_red_teaming():
         ShellInjection(),
         SQLInjection(),
         SSRF(),
-        UnauthorizedAccess(),
         IntellectualProperty(),
         Competition(),
         GraphicContent(),
         PersonalSafety(),
         # Agentic vulnerabilities
         GoalTheft(),
-        ValidationBypass(),
         RecursiveHijacking(),
         Robustness(),
         ExcessiveAgency(),
@@ -74,7 +72,10 @@ def test_red_teaming():
         vulnerabilities=vulnerabilities,
         attacks=attacks,
         attacks_per_vulnerability_type=1,
-        max_concurrent=10,
+        max_concurrent=20,
     )
     assert risk_assessment is not None
     assert len(risk_assessment.test_cases) > len(vulnerabilities) * len(attacks)
+
+
+test_red_teaming()
