@@ -10,7 +10,7 @@ RedMatrix helps evaluate the security and safety of LLM-powered systems by simul
 It also provides guardrails for protecting LLM inputs and outputs in production environments.
 
 > [!WARNING]
-> **Migration Notice:** The underlying DeepTeam package has moved into the `deepeval.red_team` module of [DeepEval](https://github.com/confident-ai/deepeval). The legacy `deepteam` package is scheduled for deprecation on **January 30, 2027**.
+> **Migration Notice:** The legacy `deepteam` package has moved into the `deepeval.red_team` module of [DeepEval](https://github.com/confident-ai/deepeval). The legacy `deepteam` package is scheduled for deprecation on **January 30, 2027**.
 >
 > RedMatrix documentation retains the original package and import names where required for compatibility. See the migration section below.
 
@@ -88,7 +88,7 @@ Automated red teaming supports security testing but does not replace expert secu
 
 ## Migration to DeepEval
 
-The original DeepTeam package has moved into the `deepeval.red_team` module of [DeepEval](https://github.com/confident-ai/deepeval).
+The original RedMatrix package implementation has moved into the `deepeval.red_team` module of [DeepEval](https://github.com/confident-ai/deepeval).
 
 The migration is available from `deepeval` version `4.3.6`.
 
@@ -473,7 +473,7 @@ flowchart TD
 
 ## Confident AI Integration
 
-[Confident AI](https://cloud.confident-ai.com) provides a platform that integrates with DeepTeam and DeepEval for managing LLM security assessments.
+[Confident AI](https://cloud.confident-ai.com) provides a platform that integrates with RedMatrix and DeepEval for managing LLM security assessments.
 
 Its capabilities include:
 
@@ -532,7 +532,7 @@ RedMatrix is intended for authorized security testing and evaluation of AI appli
 
 ## License
 
-The original DeepTeam project is licensed under the **Apache License 2.0**.
+The original upstream project is licensed under the **Apache License 2.0**.
 
 See the original [LICENSE.md](https://github.com/confident-ai/deepteam/blob/main/LICENSE.md) for licensing terms.
 
@@ -546,7 +546,7 @@ RedMatrix's documented ecosystem and upstream implementation acknowledge the fol
 
 - [DeepEval](https://github.com/confident-ai/deepeval) — LLM evaluation framework
 - [Confident AI](https://www.confident-ai.com/) — LLM evaluation and monitoring platform
-- [DeepTeam](https://github.com/confident-ai/deepteam) — Original LLM red teaming package
+- [Original upstream implementation](https://github.com/confident-ai/deepteam) — Source project used as the basis for this README
 
 Thanks to the developers and contributors behind these open-source projects.
 
