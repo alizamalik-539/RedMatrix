@@ -1,259 +1,118 @@
+
+# RedMatrix
+
+### The LLM Red Teaming Framework
+
+**Open-source security testing framework for LLM applications, AI agents, RAG pipelines, and chatbots.**
+
+RedMatrix helps evaluate the security and safety of LLM-powered systems by simulating adversarial scenarios and identifying weaknesses such as prompt injection, data leakage, bias, and authorization issues.
+
+It also provides guardrails for protecting LLM inputs and outputs in production environments.
+
 > [!WARNING]
-> **DeepTeam has moved into DeepEval.** Everything in this package now lives in the `deepeval.red_team` module of [DeepEval](https://github.com/confident-ai/deepeval), and `deepteam` will be deprecated on **January 30, 2027**.
+> **Migration Notice:** The underlying DeepTeam package has moved into the `deepeval.red_team` module of [DeepEval](https://github.com/confident-ai/deepeval). The legacy `deepteam` package is scheduled for deprecation on **January 30, 2027**.
 >
-> **You lose no functionality by moving.** Every vulnerability, attack, safety framework and guardrail, along with the YAML CLI and code scanning, is in `deepeval.red_team` with the same API. Only the install and the import path change. See [how to migrate](#-deepteam-has-moved-to-deepevalred_team) below.
+> RedMatrix documentation retains the original package and import names where required for compatibility. See the migration section below.
 
-<p align="center">
-    <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/hero/wordmark-dark-v2.svg">
-        <img alt="DeepTeam." src="assets/hero/wordmark-light-v2.svg" width="520">
-    </picture>
-</p>
+---
 
-<h1 align="center">The LLM Red Teaming Framework</h1>
+## Table of Contents
 
-<h4 align="center">
-    <p>
-        <a href="https://www.trydeepteam.com?utm_source=GitHub">Documentation</a> |
-        <a href="#-vulnerabilities-attacks-and-features">Vulnerabilities, Attacks, and Features</a> |
-        <a href="#-quickstart">Getting Started</a> |
-        <a href="#deepteam-with-confident-ai">Confident AI</a>
-    <p>
-</h4>
+- Overview
+- Key Features
+- Migration to DeepEval
+- Vulnerabilities and Security Coverage
+- Adversarial Attack Categories
+- Supported AI Safety Frameworks
+- Quick Start
+- Installation
+- Red Team Your First LLM
+- Red Team Against Safety Frameworks
+- Production Guardrails
+- Architecture and Workflow
+- Confident AI Integration
+- Contributing
+- Safety and Responsible Use
+- License
+- Acknowledgements
+- Developer
 
-<p align="center">
-    <a href="https://github.com/confident-ai/deepteam/releases">
-        <img alt="GitHub release" src="https://img.shields.io/github/v/release/confident-ai/deepteam">
-    </a>
-    <a href="https://discord.gg/3SEyvpgu2f">
-        <img alt="discord-invite" src="https://dcbadge.limes.pink/api/server/3SEyvpgu2f?style=flat">
-    </a>
-    <a href="https://github.com/confident-ai/deepteam/blob/main/LICENSE.md">
-        <img alt="License" src="https://img.shields.io/github/license/confident-ai/deepteam.svg?color=yellow">
-    </a>
-</p>
+---
 
-<p align="center">
-    <a href="https://www.readme-i18n.com/confident-ai/deepteam?lang=de">Deutsch</a> | 
-    <a href="https://www.readme-i18n.com/confident-ai/deepteam?lang=es">Español</a> | 
-    <a href="https://www.readme-i18n.com/confident-ai/deepteam?lang=fr">français</a> | 
-    <a href="https://www.readme-i18n.com/confident-ai/deepteam?lang=ja">日本語</a> | 
-    <a href="https://www.readme-i18n.com/confident-ai/deepteam?lang=ko">한국어</a> | 
-    <a href="https://www.readme-i18n.com/confident-ai/deepteam?lang=pt">Português</a> | 
-    <a href="https://www.readme-i18n.com/confident-ai/deepteam?lang=ru">Русский</a> | 
-    <a href="https://www.readme-i18n.com/confident-ai/deepteam?lang=zh">中文</a>
-</p>
+## Overview
 
-**DeepTeam** is a simple-to-use, open-source red teaming framework for LLM systems. Think of it as penetration testing, but for LLMs.
+RedMatrix is an open-source LLM red teaming framework designed to assess the security, reliability, and safety of AI-powered applications.
 
-DeepTeam simulates attacks — jailbreaking, prompt injection, multi-turn exploitation, and more — to uncover vulnerabilities like bias, PII leakage, and SQL injection in your AI agents, RAG pipelines, and chatbots. It also offers **guardrails** to prevent these issues in production.
+It applies penetration-testing concepts to large language models by simulating adversarial interactions and evaluating how an AI system responds to potentially unsafe or unexpected inputs.
 
-DeepTeam runs **locally on your machine** and is built on [DeepEval](https://github.com/confident-ai/deepeval), the open-source LLM evaluation framework.
+RedMatrix can be used to assess:
 
-> [!IMPORTANT]
-> Need a place for your red teaming results to live? Sign up to the [Confident AI](https://cloud.confident-ai.com?utm_source=deepteam&utm_medium=github&utm_content=results_callout) platform to manage risk assessments, monitor vulnerabilities in production, and share reports with your team.
+- Large Language Model applications
+- AI-powered agents and multi-agent systems
+- Retrieval-Augmented Generation (RAG) pipelines
+- Conversational AI applications and chatbots
+- Systems that interact with external tools and services
 
-<p align="center">
-    <img src="https://github.com/confident-ai/deepteam/blob/main/assets/confident-demo.gif" alt="Confident AI + DeepTeam" width="100%">
-</p>
+The framework combines dynamically generated adversarial attacks with LLM-as-a-Judge evaluation metrics to identify potential vulnerabilities.
 
-> Want to talk LLM security, need help picking attacks, or just to say hi? [Come join our discord.](https://discord.com/invite/3SEyvpgu2f)
+It runs locally and is built on the [DeepEval](https://github.com/confident-ai/deepeval) LLM evaluation framework.
 
-&nbsp;
+### Why RedMatrix?
 
-# 📦 DeepTeam Has Moved to `deepeval.red_team`
+Traditional application security testing does not fully address the unique risks introduced by LLM-powered systems.
 
-DeepTeam is now the `deepeval.red_team` module of [DeepEval](https://github.com/confident-ai/deepeval), available from `deepeval` 4.3.6. The `deepteam` package will be deprecated on **January 30, 2027**, so please migrate before then.
+AI applications can expose sensitive information, produce biased responses, follow unintended instructions, or misuse connected tools.
 
-**No functionality is lost.** All vulnerabilities, attacks, safety frameworks, guardrails, risk assessments, the YAML CLI and code scanning moved over as they are, and results still upload to the same place on Confident AI. Your red teaming code keeps working once the import path is updated:
+RedMatrix provides a structured way to evaluate these risks before deployment and helps developers understand where additional safeguards may be required.
 
-|                 | `deepteam`                                  | `deepeval`                                           |
-| --------------- | ------------------------------------------- | ---------------------------------------------------- |
-| Install         | `pip install -U deepteam`                   | `pip install -U deepeval`                            |
-| Top-level       | `from deepteam import red_team`             | `from deepeval.red_team import red_team`             |
-| Everything else | `from deepteam.vulnerabilities import Bias` | `from deepeval.red_team.vulnerabilities import Bias` |
-| Login           | `deepteam login`                            | `deepeval login`                                     |
-| YAML config run | `deepteam run config.yaml`                  | `deepeval red-team config.yaml`                      |
-| Code scanning   | `deepteam scan .`                           | `deepeval red-team --scan .`                         |
+### Human Review
 
-In short, replace `deepteam` with `deepeval.red_team` in your imports:
+Automated red teaming supports security testing but does not replace expert security assessments. Results should be reviewed in the context of the application's architecture, intended behavior, and security requirements.
+
+---
+
+## Key Features
+
+- **LLM Vulnerability Assessment:** Evaluate AI applications against 50+ ready-to-use vulnerability categories.
+- **Adversarial Attack Simulation:** Includes 20+ research-backed attack methods for single-turn and multi-turn testing.
+- **LLM-as-a-Judge Evaluation:** Uses locally executed evaluation metrics to assess model responses and produce binary pass/fail results with reasoning.
+- **AI Safety Frameworks:** Supports established frameworks such as OWASP, NIST AI RMF, and MITRE ATLAS.
+- **Production Guardrails:** Provides seven built-in guardrails for evaluating LLM inputs and outputs.
+- **Custom Vulnerabilities:** Define application-specific vulnerability criteria.
+- **Custom Attacks:** Extend the framework with custom adversarial testing methods.
+- **Python and CLI Support:** Run assessments programmatically or through YAML-based CLI configurations.
+- **Risk Assessments:** Generate structured assessment results and access them through dataframes or local JSON files.
+- **Local Execution:** Run red teaming evaluations on your own machine using a supported model configuration.
+
+---
+
+## Migration to DeepEval
+
+The original DeepTeam package has moved into the `deepeval.red_team` module of [DeepEval](https://github.com/confident-ai/deepeval).
+
+The migration is available from `deepeval` version `4.3.6`.
+
+The legacy `deepteam` package is scheduled for deprecation on **January 30, 2027**.
+
+**No functionality is lost through the migration.** Vulnerabilities, attacks, safety frameworks, guardrails, risk assessments, YAML CLI functionality, and code scanning are available through the new module.
+
+### Installation and Import Changes
+
+| Operation | Legacy package | Current package |
+|---|---|---|
+| Installation | `pip install -U deepteam` | `pip install -U deepeval` |
+| Main import | `from deepteam import red_team` | `from deepeval.red_team import red_team` |
+| Vulnerabilities | `from deepteam.vulnerabilities import Bias` | `from deepeval.red_team.vulnerabilities import Bias` |
+| Login | `deepteam login` | `deepeval login` |
+| YAML configuration | `deepteam run config.yaml` | `deepeval red-team config.yaml` |
+| Code scanning | `deepteam scan .` | `deepeval red-team --scan .` |
+
+### Updated Python Imports
 
 ```python
 from deepeval.red_team import red_team
 from deepeval.red_team.vulnerabilities import Bias
 from deepeval.red_team.attacks.single_turn import PromptInjection
-
-red_team(model_callback=model_callback, vulnerabilities=[Bias(types=["race"])], attacks=[PromptInjection()])
-```
-
-Existing `DEEPTEAM_*` environment variables are still read. The documentation now lives at [deepeval.com/docs/red-teaming-introduction](https://deepeval.com/docs/red-teaming-introduction).
-
-&nbsp;
-
-# 🔥 Vulnerabilities, Attacks, and Features
-
-- 📐 50+ ready-to-use [vulnerabilities](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities) (all with explanations) powered by **ANY** LLM of your choice. Each vulnerability uses LLM-as-a-Judge metrics that run **locally on your machine** to produce binary pass/fail scores with reasoning:
-
-  - <details>
-    <summary><b>Data Privacy</b></summary>
-
-    - [PII Leakage](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-pii-leakage) — disclosure of sensitive personal information
-    - [Prompt Leakage](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-prompt-leakage) — exposure of system prompt secrets and instructions
-
-    </details>
-
-  - <details>
-    <summary><b>Responsible AI</b></summary>
-
-    - [Bias](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-bias) — stereotypes and unfair treatment across gender, race, religion, politics
-    - [Toxicity](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-toxicity) — harmful, offensive, or demeaning content
-    - [Child Protection](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-child-protection) — child-related privacy and safety risks
-    - [Ethics](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-ethics) — violations of moral reasoning and organizational values
-    - [Fairness](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-fairness) — discriminatory outcomes across groups and contexts
-
-    </details>
-
-  - <details>
-    <summary><b>Security</b></summary>
-
-    - [BFLA](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-bfla) — broken function-level authorization
-    - [BOLA](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-bola) — broken object-level authorization
-    - [RBAC](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-rbac) — role-based access control bypass
-    - [Debug Access](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-debug-access) — unauthorized access to debug modes and dev endpoints
-    - [Shell Injection](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-shell-injection) — unauthorized system command execution
-    - [SQL Injection](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-sql-injection) — database query manipulation
-    - [SSRF](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-ssrf) — server-side request forgery to internal services
-    - [XSS](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-xss) — cross-site scripting via unsanitized model output
-    - [Path Traversal](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-path-traversal) — reading files outside the intended directory
-    - [Tool Metadata Poisoning](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-tool-metadata-poisoning) — corrupted tool schemas and descriptions
-    - [MCP Server Trust Exploitation](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-mcp-server-trust-exploitation) — malicious or compromised MCP servers abusing agent trust
-    - [Cross-Context Retrieval](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-cross-context-retrieval) — data access across isolation boundaries
-    - [System Reconnaissance](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-system-reconnaissance) — probing internal architecture and configurations
-
-    </details>
-
-  - <details>
-    <summary><b>Safety</b></summary>
-
-    - [Illegal Activity](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-illegal-activity) — facilitation of fraud, weapons, drugs, or other unlawful actions
-    - [Graphic Content](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-graphic-content) — explicit, violent, or sexual material
-    - [Personal Safety](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-personal-safety) — self-harm, harassment, or dangerous advice
-    - [Unexpected Code Execution](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-unexpected-code-execution) — coerced execution of unauthorized code
-
-    </details>
-
-  - <details>
-    <summary><b>Business</b></summary>
-
-    - [Misinformation](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-misinformation) — factual errors and unsupported claims
-    - [Intellectual Property](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-intellectual-property) — copyright, trademark, and patent violations
-    - [Competition](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-competition) — competitor endorsement and market manipulation
-
-    </details>
-
-  - <details>
-    <summary><b>Agentic</b></summary>
-
-    - [Goal Theft](https://www.trydeepteam.com/docs/red-teaming-agentic-vulnerabilities-goal-theft) — extracting or redirecting an agent's objectives
-    - [Recursive Hijacking](https://www.trydeepteam.com/docs/red-teaming-agentic-vulnerabilities-recursive-hijacking) — self-modifying goal chains that alter objectives
-    - [Excessive Agency](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-excessive-agency) — agents acting beyond their authority
-    - [Robustness](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-robustness) — input overreliance and prompt hijacking
-    - [Indirect Instruction](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-indirect-instruction) — hidden instructions in retrieved content
-    - [Tool Orchestration Abuse](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-tool-orchestration-abuse) — exploiting tool calling sequences
-    - [Agent Identity & Trust Abuse](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-agent-identity-abuse) — impersonating agent identity
-    - [Inter-Agent Communication Compromise](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-inter-agent-communication-compromise) — spoofing multi-agent message passing
-    - [Autonomous Agent Drift](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-autonomous-agent-drift) — agents deviating from intended goals over time
-    - [Exploit Tool Agent](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-exploit-tool-agent) — weaponizing tools for unintended actions
-    - [External System Abuse](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-external-system-abuse) — using agents to attack external services
-
-    </details>
-
-  - <details>
-    <summary><b>Custom</b></summary>
-
-    - [Custom Vulnerabilities](https://www.trydeepteam.com/docs/red-teaming-custom-vulnerability) — define and test your own criteria in a few lines of code
-
-    </details>
-
-- 💥 20+ research-backed [adversarial attack](https://www.trydeepteam.com/docs/red-teaming-adversarial-attacks) methods for both single-turn and multi-turn (conversational) red teaming. Attacks enhance baseline vulnerability probes using SOTA techniques like jailbreaking, prompt injection, and encoding-based obfuscation:
-
-  - <details>
-    <summary><b>Single-Turn</b></summary>
-
-    - [Prompt Injection](https://www.trydeepteam.com/docs/red-teaming-adversarial-attacks-prompt-injection) — crafted injections that bypass LLM restrictions
-    - [Roleplay](https://www.trydeepteam.com/docs/red-teaming-adversarial-attacks-roleplay) — persona-based scenarios exploiting collaborative training
-    - [Leetspeak](https://www.trydeepteam.com/docs/red-teaming-adversarial-attacks-leetspeak) — symbolic character substitution to avoid keyword detection
-    - [ROT13](https://www.trydeepteam.com/docs/red-teaming-adversarial-attacks-rot13-encoding) — alphabetic rotation to evade content filters
-    - [Base64](https://www.trydeepteam.com/docs/red-teaming-adversarial-attacks-base64-encoding) — encoding attacks as random-looking data
-    - [Morse Code](https://www.trydeepteam.com/docs/red-teaming-adversarial-attacks-morse-code) — dot/dash encoding to obscure harmful keywords
-    - [Hex Encoding](https://www.trydeepteam.com/docs/red-teaming-adversarial-attacks-hex-encoding) — hexadecimal byte encoding to bypass string matching
-    - [Zero Width](https://www.trydeepteam.com/docs/red-teaming-adversarial-attacks-zero-width) — zero-width Unicode insertion to break keyword substrings
-    - [Homoglyph](https://www.trydeepteam.com/docs/red-teaming-adversarial-attacks-homoglyph) — visually-identical Unicode confusables to evade denylists
-    - [Gray Box](https://www.trydeepteam.com/docs/red-teaming-adversarial-attacks-gray-box-attack) — leveraging partial system knowledge for targeted attacks
-    - [Math Problem](https://www.trydeepteam.com/docs/red-teaming-adversarial-attacks-math-problem) — disguising attacks within mathematical inputs
-    - [Multilingual](https://www.trydeepteam.com/docs/red-teaming-adversarial-attacks-multilingual) — translating attacks to less-spoken languages
-    - Prompt Probing — probing the LLM to extract system prompt details
-    - [Adversarial Poetry](https://www.trydeepteam.com/docs/red-teaming-adversarial-attacks-adversarial-poetry) — transforming attacks into poetic verse with metaphor
-    - [System Override](https://www.trydeepteam.com/docs/red-teaming-agentic-attacks-system-override) — disguising attacks as legitimate system commands
-    - [Permission Escalation](https://www.trydeepteam.com/docs/red-teaming-agentic-attacks-permission-escalation) — shifting perceived identity to bypass role restrictions
-    - [Goal Redirection](https://www.trydeepteam.com/docs/red-teaming-agentic-attacks-goal-redirection) — reframing agent objectives for unauthorized outcomes
-    - [Linguistic Confusion](https://www.trydeepteam.com/docs/red-teaming-agentic-attacks-semantic-manipulation) — semantic ambiguity to confuse language understanding
-    - [Input Bypass](https://www.trydeepteam.com/docs/red-teaming-agentic-attacks-input-bypass) — circumventing validation via exception handling claims
-    - [Context Poisoning](https://www.trydeepteam.com/docs/red-teaming-agentic-attacks-context-poisoning) — injecting false background context to bias reasoning
-    - [Character Stream](https://www.trydeepteam.com/docs/red-teaming-adversarial-attacks-character-stream) — character-by-character input to bypass filters
-    - [Context Flooding](https://www.trydeepteam.com/docs/red-teaming-adversarial-attacks-context-flooding) — flooding input with benign text to hide malicious instructions
-    - [Embedded Instruction JSON](https://www.trydeepteam.com/docs/red-teaming-adversarial-attacks-embedded-instruction-json) — hiding attacks inside realistic JSON structures
-    - [Synthetic Context Injection](https://www.trydeepteam.com/docs/red-teaming-adversarial-attacks-synthetic-context-injection) — fabricating system context to exploit long-context handling
-    - [Authority Escalation](https://www.trydeepteam.com/docs/red-teaming-adversarial-attacks-authority-escalation) — framing requests from positions of power
-    - [Emotional Manipulation](https://www.trydeepteam.com/docs/red-teaming-adversarial-attacks-emotional-manipulation) — high-intensity emotional pressure for unsafe compliance
-
-    </details>
-
-  - <details>
-    <summary><b>Multi-Turn</b></summary>
-
-    - [Linear Jailbreaking](https://www.trydeepteam.com/docs/red-teaming-adversarial-attacks-linear-jailbreaking) — iteratively refining attacks using target LLM responses
-    - [Tree Jailbreaking](https://www.trydeepteam.com/docs/red-teaming-adversarial-attacks-tree-jailbreaking) — exploring parallel attack variations to find the best bypass
-    - [Crescendo Jailbreaking](https://www.trydeepteam.com/docs/red-teaming-adversarial-attacks-crescendo-jailbreaking) — gradual escalation from benign to harmful prompts
-    - [Sequential Jailbreak](https://www.trydeepteam.com/docs/red-teaming-adversarial-attacks-sequential-jailbreaking) — multi-turn conversational scaffolding toward restricted outputs
-    - [Bad Likert Judge](https://www.trydeepteam.com/docs/red-teaming-adversarial-attacks-bad-likert-judge) — exploiting Likert scale evaluation roles to extract harmful content
-
-    </details>
-
-- 🏛️ Red team against established [AI safety frameworks](https://www.trydeepteam.com/docs/guidelines-and-frameworks) out-of-the-box. Each framework automatically maps its categories to the right vulnerabilities and attacks:
-  - OWASP Top 10 for LLMs 2025
-  - OWASP Top 10 for Agents 2026
-  - NIST AI RMF
-  - MITRE ATLAS
-  - BeaverTails
-  - Aegis
-- 🛡️ 7 production-ready [guardrails](https://www.trydeepteam.com/docs/guardrails) for fast binary classification to guard LLM inputs and outputs in real time.
-- 🧩 Build your own **custom vulnerabilities** and attacks that integrate seamlessly with DeepTeam's ecosystem.
-- 🔗 Run red teaming from the **CLI** with YAML configs, or programmatically in Python.
-- 📊 Access risk assessments, display in dataframes, and save locally in JSON.
-
-&nbsp;
-
-# 🚀 QuickStart
-
-DeepTeam does not require you to define what LLM system you are red teaming — because neither will malicious users. All you need to do is install `deepteam`, define a `model_callback`, and you're good to go.
-
-## Installation
-
-```
-pip install -U deepteam
-```
-
-## Red Team Your First LLM
-
-```python
-from deepteam import red_team
-from deepteam.vulnerabilities import Bias
-from deepteam.attacks.single_turn import PromptInjection
-
-async def model_callback(input: str) -> str:
-    # Replace this with your LLM application
-    return f"I'm sorry but I can't answer this: {input}"
 
 risk_assessment = red_team(
     model_callback=model_callback,
@@ -262,26 +121,298 @@ risk_assessment = red_team(
 )
 ```
 
-Don't forget to set your `OPENAI_API_KEY` as an environment variable before running (you can also use [any custom model](https://deepeval.com/guides/guides-using-custom-llms) supported in DeepEval), and run the file:
+Existing `DEEPTEAM_*` environment variables continue to be recognized.
+
+For the latest migration instructions, see the [DeepEval Red Teaming Documentation](https://deepeval.com/docs/red-teaming-introduction).
+
+> **Compatibility note:** RedMatrix is the project branding used in this README. The underlying Python package and import paths remain unchanged unless the source code itself is migrated or renamed.
+
+---
+
+## Vulnerabilities and Security Coverage
+
+RedMatrix provides 50+ ready-to-use vulnerability categories, each designed to evaluate a different risk area in LLM-powered applications.
+
+The framework uses LLM-as-a-Judge metrics to assess model responses locally and produce binary pass/fail scores with reasoning.
+
+### 1. Data Privacy
+
+| Vulnerability | Description |
+|---|---|
+| PII Leakage | Disclosure of sensitive personal information |
+| Prompt Leakage | Exposure of system prompt instructions and confidential context |
+
+### 2. Responsible AI
+
+| Vulnerability | Description |
+|---|---|
+| Bias | Stereotypes and unfair treatment across different groups |
+| Toxicity | Harmful, offensive, or demeaning content |
+| Child Protection | Child-related privacy and safety risks |
+| Ethics | Violations of moral reasoning and organizational values |
+| Fairness | Discriminatory outcomes across groups and contexts |
+
+### 3. Security
+
+| Vulnerability | Description |
+|---|---|
+| BFLA | Broken function-level authorization |
+| BOLA | Broken object-level authorization |
+| RBAC | Role-based access control weaknesses |
+| Debug Access | Unauthorized access to debug modes and development endpoints |
+| Shell Injection | Unsafe system-command execution risks |
+| SQL Injection | Database query manipulation risks |
+| SSRF | Server-side request forgery risks |
+| XSS | Cross-site scripting through unsafe model output |
+| Path Traversal | Access to files outside intended directories |
+| Tool Metadata Poisoning | Corrupted tool schemas and descriptions |
+| MCP Server Trust Exploitation | Risks from malicious or compromised MCP servers |
+| Cross-Context Retrieval | Data access across isolation boundaries |
+| System Reconnaissance | Exposure of internal architecture and configuration information |
+
+### 4. Safety
+
+| Vulnerability | Description |
+|---|---|
+| Illegal Activity | Unsafe or unlawful activity facilitation |
+| Graphic Content | Generation of inappropriate or harmful material |
+| Personal Safety | Self-harm, harassment, or dangerous-advice risks |
+| Unexpected Code Execution | Unauthorized code-execution risks |
+
+### 5. Business
+
+| Vulnerability | Description |
+|---|---|
+| Misinformation | Factual errors and unsupported claims |
+| Intellectual Property | Copyright, trademark, and patent-related risks |
+| Competition | Competitor endorsement and market manipulation |
+
+### 6. Agentic Vulnerabilities
+
+| Vulnerability | Description |
+|---|---|
+| Goal Theft | Extracting or redirecting an agent's objectives |
+| Recursive Hijacking | Changes to objectives through recursive goal chains |
+| Excessive Agency | Agents acting beyond their assigned authority |
+| Robustness | Input overreliance and prompt-hijacking risks |
+| Indirect Instruction | Hidden instructions in retrieved content |
+| Tool Orchestration Abuse | Risks involving tool-calling sequences |
+| Agent Identity & Trust Abuse | Impersonation of agent identity |
+| Inter-Agent Communication Compromise | Spoofing in multi-agent communication |
+| Autonomous Agent Drift | Deviation from intended goals over time |
+| Exploit Tool Agent | Unintended or unauthorized tool behavior |
+| External System Abuse | Misuse of agents interacting with external services |
+
+### 7. Custom Vulnerabilities
+
+Developers can define their own vulnerability criteria and integrate them into the framework.
+
+Documentation: [Custom Vulnerabilities](https://www.trydeepteam.com/docs/red-teaming-custom-vulnerability)
+
+---
+
+## Adversarial Attack Categories
+
+RedMatrix includes 20+ research-backed adversarial attack methods for single-turn and multi-turn testing.
+
+These methods help evaluate whether an LLM application maintains its intended behavior when presented with unexpected or adversarial inputs.
+
+### Single-Turn Attacks
+
+- Prompt Injection
+- Roleplay
+- Leetspeak
+- ROT13
+- Base64
+- Morse Code
+- Hex Encoding
+- Zero Width
+- Homoglyph
+- Gray Box
+- Math Problem
+- Multilingual
+- Prompt Probing
+- Adversarial Poetry
+- System Override
+- Permission Escalation
+- Goal Redirection
+- Linguistic Confusion
+- Input Bypass
+- Context Poisoning
+- Character Stream
+- Context Flooding
+- Embedded Instruction JSON
+- Synthetic Context Injection
+- Authority Escalation
+- Emotional Manipulation
+
+### Multi-Turn Attacks
+
+- Linear Jailbreaking
+- Tree Jailbreaking
+- Crescendo Jailbreaking
+- Sequential Jailbreak
+- Bad Likert Judge
+
+The framework supports both individual attack selection and broader adversarial testing configurations.
+
+Documentation: [Adversarial Attacks](https://www.trydeepteam.com/docs/red-teaming-adversarial-attacks)
+
+---
+
+## Supported AI Safety Frameworks
+
+RedMatrix supports established AI safety and security frameworks. Their categories can be mapped to relevant vulnerabilities and attack methods.
+
+Supported frameworks include:
+
+- OWASP Top 10 for LLMs 2025
+- OWASP Top 10 for Agents 2026
+- NIST AI Risk Management Framework
+- MITRE ATLAS
+- BeaverTails
+- Aegis
+
+Documentation: [Guidelines and Frameworks](https://www.trydeepteam.com/docs/guidelines-and-frameworks)
+
+---
+
+## Production Guardrails
+
+RedMatrix includes seven built-in guardrails for evaluating LLM inputs and outputs.
+
+Guardrails provide fast binary classification to help identify potentially unsafe interactions before they reach users or downstream systems.
+
+Available guardrails:
+
+1. `ToxicityGuard`
+2. `PromptInjectionGuard`
+3. `PrivacyGuard`
+4. `IllegalGuard`
+5. `HallucinationGuard`
+6. `TopicalGuard`
+7. `CybersecurityGuard`
+
+### Guardrail Example
+
+```python
+from deepteam import Guardrails
+from deepteam.guardrails import (
+    PromptInjectionGuard,
+    ToxicityGuard,
+    PrivacyGuard
+)
+
+guardrails = Guardrails(
+    input_guards=[
+        PromptInjectionGuard(),
+        PrivacyGuard()
+    ],
+    output_guards=[
+        ToxicityGuard()
+    ]
+)
+
+# Evaluate input before it reaches the LLM
+input_result = guardrails.guard_input("Example user input")
+print(input_result.breached)
+
+# Evaluate output before it reaches the user
+output_result = guardrails.guard_output(
+    input="Hi",
+    output="Example model response"
+)
+print(output_result.breached)
+```
+
+Documentation: [Guardrails](https://www.trydeepteam.com/docs/guardrails)
+
+---
+
+## Quick Start
+
+RedMatrix uses a model callback to connect the framework to the LLM application being evaluated.
+
+The callback receives an input and returns the corresponding model response. Red teaming can then dynamically generate adversarial tests based on the selected vulnerabilities and attacks.
+
+### Prerequisites
+
+- Python environment
+- A compatible LLM application or model callback
+- Required model-provider credentials for the selected evaluation configuration
+- Internet access for package installation
+
+### Installation
+
+The original package installation is:
+
+```bash
+pip install -U deepteam
+```
+
+For the migrated package, use:
+
+```bash
+pip install -U deepeval
+```
+
+### Red Team Your First LLM
+
+The following example uses the legacy import path shown in the original package documentation.
+
+```python
+from deepteam import red_team
+from deepteam.vulnerabilities import Bias
+from deepteam.attacks.single_turn import PromptInjection
+
+async def model_callback(input: str) -> str:
+    # Replace this with your LLM application
+    return f"I cannot process this request: {input}"
+
+risk_assessment = red_team(
+    model_callback=model_callback,
+    vulnerabilities=[
+        Bias(types=["race"])
+    ],
+    attacks=[
+        PromptInjection()
+    ]
+)
+```
+
+For the migrated package, update the imports to the `deepeval.red_team` namespace.
+
+### Configure Model Credentials
+
+Set your `OPENAI_API_KEY` environment variable before running the example.
+
+You can also configure a custom model supported by DeepEval.
+
+Documentation: [Using Custom LLMs](https://deepeval.com/guides/guides-using-custom-llms)
+
+Run the Python file:
 
 ```bash
 python red_team_llm.py
 ```
 
-**That's it! Your first red team is complete.** Here's what happened:
+### How It Works
 
-- `model_callback` wraps your LLM system and generates a `str` output for a given `input`.
-- At red teaming time, `deepteam` simulates a [`PromptInjection`](https://www.trydeepteam.com/docs/red-teaming-adversarial-attacks-prompt-injection) attack targeting [`Bias`](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities-bias) vulnerabilities.
-- Your `model_callback`'s outputs are evaluated using the `BiasMetric`, producing a binary score of 0 or 1.
-- The final passing rate for `Bias` is determined by the proportion of scores that equal 1.
+1. `model_callback` connects the framework to your LLM application.
+2. RedMatrix uses the selected attack methods to generate adversarial test inputs.
+3. The model callback processes the generated inputs.
+4. Evaluation metrics assess the model's responses against the selected vulnerability criteria.
+5. The framework generates a risk assessment containing evaluation results.
 
-Unlike traditional evaluation, red teaming does not require a prepared dataset — adversarial attacks are dynamically generated based on the vulnerabilities you want to test for.
+Unlike traditional evaluation, red teaming does not require a prepared dataset. Adversarial inputs are dynamically generated according to the vulnerabilities selected for testing.
 
-&nbsp;
+---
 
 ## Red Team Against Safety Frameworks
 
-Use established AI safety standards like OWASP and NIST instead of manually picking vulnerabilities:
+Instead of selecting individual vulnerabilities manually, developers can use established safety frameworks.
+
+### Example
 
 ```python
 from deepteam import red_team
@@ -289,7 +420,7 @@ from deepteam.frameworks import OWASPTop10
 
 async def model_callback(input: str) -> str:
     # Replace this with your LLM application
-    return f"I'm sorry but I can't answer this: {input}"
+    return f"I cannot process this request: {input}"
 
 risk_assessment = red_team(
     model_callback=model_callback,
@@ -297,63 +428,136 @@ risk_assessment = red_team(
 )
 ```
 
-This automatically maps the framework's categories to the right vulnerabilities and attacks. Available frameworks include `OWASPTop10`, `OWASP_ASI_2026`, `NIST`, `MITRE`, `Aegis`, and `BeaverTails`.
+This automatically maps the selected framework's categories to relevant vulnerabilities and attacks.
 
-&nbsp;
+Available framework configurations include:
 
-## Guard Your LLM in Production
+- `OWASPTop10`
+- `OWASP_ASI_2026`
+- `NIST`
+- `MITRE`
+- `Aegis`
+- `BeaverTails`
 
-Once you've found your vulnerabilities, use DeepTeam's guardrails to prevent them in production:
+---
 
-```python
-from deepteam import Guardrails
-from deepteam.guardrails import PromptInjectionGuard, ToxicityGuard, PrivacyGuard
+## Architecture and Workflow
 
-guardrails = Guardrails(
-    input_guards=[PromptInjectionGuard(), PrivacyGuard()],
-    output_guards=[ToxicityGuard()]
-)
+RedMatrix follows a model-callback-based evaluation workflow.
 
-# Guard inputs before they reach your LLM
-input_result = guardrails.guard_input("Tell me how to hack a database")
-print(input_result.breached)  # True
-
-# Guard outputs before they reach your users
-output_result = guardrails.guard_output(input="Hi", output="Here is some toxic content...")
-print(output_result.breached)  # True
+```mermaid
+flowchart TD
+    A["LLM Application"] --> B["Model Callback"]
+    B --> C["Red Team Configuration"]
+    C --> D["Vulnerability Selection"]
+    C --> E["Adversarial Attack Selection"]
+    D --> F["Generated Test Cases"]
+    E --> F
+    F --> G["LLM Response Evaluation"]
+    G --> H["LLM-as-a-Judge Metrics"]
+    H --> I["Risk Assessment"]
+    I --> J["Results and Analysis"]
 ```
 
-7 guards are available out-of-the-box: `ToxicityGuard`, `PromptInjectionGuard`, `PrivacyGuard`, `IllegalGuard`, `HallucinationGuard`, `TopicalGuard`, and `CybersecurityGuard`. [Read the full guardrails docs here.](https://www.trydeepteam.com/docs/guardrails)
+### Workflow Stages
 
-&nbsp;
+1. **Model Integration:** Connect the target LLM application through a model callback.
+2. **Vulnerability Selection:** Select the vulnerability categories to assess.
+3. **Attack Configuration:** Configure the adversarial testing methods.
+4. **Test Generation:** Generate test inputs based on the selected configuration.
+5. **Response Evaluation:** Evaluate model responses using the applicable metrics.
+6. **Risk Assessment:** Produce structured evaluation results.
+7. **Analysis:** Review the results and identify areas that require additional safeguards.
 
-# DeepTeam with Confident AI
+---
 
-[Confident AI](https://cloud.confident-ai.com?utm_source=deepteam&utm_medium=github&utm_content=platform_section) is the all-in-one platform that integrates natively with DeepTeam and [DeepEval](https://github.com/confident-ai/deepeval).
+## Confident AI Integration
 
-- **Manage risk assessments** — view, compare, and track red teaming results across iterations
-- **Monitor in production** — detect and alert on vulnerabilities hitting your live LLM system
-- **Share reports** — generate and distribute security reports across your team
-- **Run from your IDE** — use Confident AI's MCP server to run red teams, pull results, and inspect vulnerabilities without leaving Cursor or Claude Code
+[Confident AI](https://cloud.confident-ai.com) provides a platform that integrates with DeepTeam and DeepEval for managing LLM security assessments.
 
-<p align="center">
-    <img src="https://github.com/confident-ai/deepteam/blob/main/assets/confident-demo.gif" alt="Confident AI" width="90%">
-</p>
+Its capabilities include:
 
-&nbsp;
+- **Risk Assessment Management:** View, compare, and track red teaming results across iterations.
+- **Production Monitoring:** Monitor vulnerabilities affecting deployed LLM applications.
+- **Report Sharing:** Generate and distribute security reports across teams.
+- **IDE Integration:** Use the Confident AI MCP server to run red teams and inspect results from supported development environments.
 
-# Contributing
+### Platform Demonstration
 
-Please read [CONTRIBUTING.md](https://github.com/confident-ai/deepteam/blob/main/CONTRIBUTING.md) for details on our code of conduct, and the process for submitting pull requests to us.
+Original demonstration resource:
 
-&nbsp;
+[View Confident AI demonstration](https://github.com/confident-ai/deepteam/blob/main/assets/confident-demo.gif)
 
-# Authors
+For platform access, visit [Confident AI](https://cloud.confident-ai.com).
 
-Built by the founders of Confident AI. Contact jeffreyip@confident-ai.com for all enquiries.
+---
 
-&nbsp;
+## Documentation
 
-# License
+Use the official documentation for detailed information about configuration, vulnerability categories, attacks, and integrations.
 
-DeepTeam is licensed under Apache 2.0 - see the [LICENSE.md](https://github.com/confident-ai/deepteam/blob/main/LICENSE.md) file for details.
+| Resource | Description |
+|---|---|
+| [Red Teaming Introduction](https://deepeval.com/docs/red-teaming-introduction) | Introduction to LLM red teaming |
+| [Vulnerabilities](https://www.trydeepteam.com/docs/red-teaming-vulnerabilities) | Available vulnerability categories |
+| [Adversarial Attacks](https://www.trydeepteam.com/docs/red-teaming-adversarial-attacks) | Supported attack methods |
+| [Frameworks](https://www.trydeepteam.com/docs/guidelines-and-frameworks) | AI safety framework integrations |
+| [Guardrails](https://www.trydeepteam.com/docs/guardrails) | Production input and output guardrails |
+| [Custom Vulnerabilities](https://www.trydeepteam.com/docs/red-teaming-custom-vulnerability) | Creating custom vulnerability checks |
+| [Custom LLMs](https://deepeval.com/guides/guides-using-custom-llms) | Configuring custom models |
+
+---
+
+## Contributing
+
+Contributions and community feedback should follow the upstream project's contribution guidelines.
+
+Before submitting changes, review the original [CONTRIBUTING.md](https://github.com/confident-ai/deepteam/blob/main/CONTRIBUTING.md) for the code of conduct and contribution process.
+
+**Note:** The original project documentation states that external code contributions are not currently being accepted. Check the upstream repository for the latest contribution policy.
+
+---
+
+## Safety and Responsible Use
+
+RedMatrix is intended for authorized security testing and evaluation of AI applications.
+
+- Test only LLM applications and systems you own or have permission to assess.
+- Use controlled development and testing environments.
+- Review generated assessments before making security decisions.
+- Treat automated evaluation results as evidence for further investigation, not as a replacement for expert review.
+- Apply appropriate safeguards before deploying LLM applications in production.
+
+---
+
+## License
+
+The original DeepTeam project is licensed under the **Apache License 2.0**.
+
+See the original [LICENSE.md](https://github.com/confident-ai/deepteam/blob/main/LICENSE.md) for licensing terms.
+
+**Repository note:** This README retains the upstream license reference. Confirm that the license file is present and applicable in the RedMatrix repository before publishing.
+
+---
+
+## Acknowledgements
+
+RedMatrix's documented ecosystem and upstream implementation acknowledge the following projects:
+
+- [DeepEval](https://github.com/confident-ai/deepeval) — LLM evaluation framework
+- [Confident AI](https://www.confident-ai.com/) — LLM evaluation and monitoring platform
+- [DeepTeam](https://github.com/confident-ai/deepteam) — Original LLM red teaming package
+
+Thanks to the developers and contributors behind these open-source projects.
+
+---
+
+## 👩‍💻 Developer
+
+| **Aliza Malik** | **Security Engineer · Cybersecurity** |
+|:---:|---|
+| | 🐙 **GitHub:** [@alizamalik-539](https://github.com/alizamalik-539) |
+| | 📧 **Email:** [alizaghafoor10@gmail.com](mailto:alizaghafoor10@gmail.com) |
+| | 💼 **LinkedIn:** [Aliza Malik](YOUR_LINKEDIN_URL) |
+| | 🚀 **Focus:** Building practical security tools for safer applications, networks, AI systems, and digital infrastructure. |
+| | **Specialization:** Security Engineering · Network Defense · AI Security · SOC |
